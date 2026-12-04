@@ -1,3 +1,8 @@
+app [main!] { pf: platform "https://github.com/roc-lang/basic-cli/releases/download/0.28.1/7brgwR8YUqfeGrkdfF1V4GPPN7DnP7ftqub9KcrTEZtr.tar.zst" }
+
+import Utils exposing [get_input!]
+import pf.Stdout
+
 Waypoint := [Red, Orange, Yellow, Green, Blue, Violet]
 
 parse_waypoint : U8 -> Try(Waypoint, _)
@@ -69,15 +74,18 @@ solve_part_2 = |program| {
 # expect parse_program("groovyyoyo").map_ok(solve_part_2) == Ok(55)
 expect parse_program("roygbvroygbvroygbv").map_ok(solve_part_2) == Ok(103)
 
-import "./inputs/day02.txt" as input : Str
-
-expect parse_program(input).map_ok(solve_part_1) == Ok(3368)
-expect parse_program(input).map_ok(solve_part_2) == Ok(5629)
-
-main! : List(Str) => Try({}, _)
+main! : List(_) => Try({}, _)
 main! = |_args| {
+	input = get_input!(2)?
 	program = parse_program(input)?
-	echo!("${solve_part_1(program).to_str()}\n")
-	echo!("${solve_part_2(program).to_str()}\n")
+
+	part_1_solution = solve_part_1(program)
+	Stdout.line!(part_1_solution.to_str())?
+	expect part_1_solution == 3368
+
+	part_2_solution = solve_part_2(program)
+	Stdout.line!(part_2_solution.to_str())?
+	expect part_2_solution == 5629
+
 	Ok({})
 }
